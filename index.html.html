@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Método MED360 — Marketing Digital para Médicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ivory:#F6F1EA;
+    --ivory-2:#EDE4D9;
+    --blush:#D9B8A9;
+    --mocha:#A38877;
+    --mocha-deep:#7C6350;
+    --ink:#2E2620;
+    --ink-soft:#736459;
+    --gray:#8C8078;
+    --white:#FFFFFF;
+    --line:rgba(46,38,32,.13);
+    --shadow:0 24px 56px -28px rgba(46,38,32,.30);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--ivory);color:var(--ink);font-family:'Montserrat',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden;font-size:15.5px;}
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 40px;}
+  h1,h2,h3{font-family:'Playfair Display',serif;font-weight:500;line-height:1.18;letter-spacing:0;color:var(--ink);}
+  em{font-style:italic;color:var(--mocha-deep);font-weight:500;}
+  .icon{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;}
+
+  .num{display:block;font-family:'Montserrat',sans-serif;font-size:12.5px;color:var(--gray);letter-spacing:.08em;margin-bottom:10px;}
+  .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.2em;font-weight:500;color:var(--gray);display:block;margin-bottom:16px;}
+  .sec-head h2{font-size:clamp(26px,3.4vw,42px);max-width:620px;margin-bottom:14px;}
+
+  .ph{background:linear-gradient(150deg,var(--blush) 0%, var(--mocha) 100%);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.9);font-size:12.5px;text-align:center;object-fit:cover;}
+  .ph span{padding:0 20px;}
+
+  /* ===== buttons — standardized, animated gradient ===== */
+  .btn{
+    position:relative;display:inline-flex;align-items:center;gap:9px;padding:15px 30px;border-radius:6px;
+    font-family:'Montserrat',sans-serif;font-weight:500;font-size:14.5px;letter-spacing:.01em;cursor:pointer;border:none;color:var(--white);
+    background:linear-gradient(270deg,var(--mocha-deep),var(--mocha),var(--blush),var(--mocha),var(--mocha-deep));
+    background-size:300% 300%;
+    animation:shimmer 8s ease infinite;
+    box-shadow:0 14px 28px -16px rgba(124,99,80,.55);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{transform:translateY(-2px);box-shadow:0 18px 34px -16px rgba(124,99,80,.65);animation-duration:2.6s;}
+  .btn-on-dark{background:var(--white);color:var(--mocha-deep);animation:none;box-shadow:none;}
+  .btn-on-dark:hover{background:var(--ivory-2);}
+  @keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+  /* ===== header — true centering (absolute logo) + mobile hamburger ===== */
+  header{position:sticky;top:0;z-index:60;background:rgba(246,241,234,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav{position:relative;display:flex;align-items:center;justify-content:space-between;padding:18px 40px;min-height:34px;}
+  .nav-links{display:flex;gap:30px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--ink-soft);flex:0 0 auto;}
+  .nav-links a{position:relative;opacity:.8;transition:opacity .2s;padding-bottom:3px;white-space:nowrap;}
+  .nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--mocha-deep);transition:width .3s ease;}
+  .nav-links a:hover{opacity:1;}
+  .nav-links a:hover::after{width:100%;}
+  .logo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;line-height:1.05;white-space:nowrap;}
+  .header-logo-img{height:34px;width:auto;object-fit:contain;display:inline-block;margin:0 auto;}
+  .logo .n1,.logo .n2{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;font-weight:500;}
+  .logo .sub{display:block;font-family:'Montserrat',sans-serif;font-style:normal;font-size:9.5px;letter-spacing:.24em;color:var(--gray);margin-top:5px;text-transform:uppercase;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;margin-left:auto;}
+  .burger span{width:22px;height:1.3px;background:var(--ink);display:block;transition:transform .3s ease, opacity .3s ease;}
+  .burger.open span:nth-child(1){transform:translateY(6.3px) rotate(45deg);}
+  .burger.open span:nth-child(2){opacity:0;}
+  .burger.open span:nth-child(3){transform:translateY(-6.3px) rotate(-45deg);}
+  .mobile-panel{display:none;position:fixed;top:0;left:0;width:100%;height:100vh;background:var(--ivory);z-index:70;flex-direction:column;align-items:center;justify-content:center;gap:28px;transform:translateY(-100%);transition:transform .4s ease;}
+  .mobile-panel.open{transform:translateY(0);}
+  .mobile-panel a{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--ink);}
+  @media(max-width:860px){
+    .nav-links{display:none;}
+    .nav{padding:16px 24px;justify-content:flex-end;}
+    .burger{display:flex;}
+    .mobile-panel{display:flex;}
+  }
+
+  /* ===== hero — contained within page padding, badge never clipped ===== */
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px;min-height:560px;padding:56px 40px;max-width:1180px;margin:0 auto;}
+  .hero-logo{height:42px;width:auto;margin-bottom:20px;display:block;object-fit:contain;}
+  @media(max-width:900px){.hero-logo{height:36px;margin-bottom:16px;}}
+  .hero-copy .wrap-l{max-width:480px;}
+  .hero h1{font-size:clamp(28px,3.6vw,44px);margin:18px 0 22px;}
+  .hero p.lead{color:var(--ink-soft);font-size:15.5px;max-width:420px;margin-bottom:30px;font-weight:300;}
+  .hero-photo{position:relative;align-self:stretch;}
+  .hero-photo .ph-mask{width:100%;height:100%;min-height:460px;border-radius:8px;overflow:hidden;box-shadow:var(--shadow);}
+  .hero-photo .ph{width:100%;height:100%;will-change:transform;}
+  .badge{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:118px;height:118px;animation:spin 26s linear infinite;z-index:5;filter:drop-shadow(0 8px 18px rgba(46,38,32,.25));}
+  .badge circle.ring{fill:var(--ivory);stroke:rgba(46,38,32,.22);stroke-width:.6;}
+  .badge circle.core{fill:var(--mocha-deep);}
+  .badge text{fill:var(--ink-soft);font-family:'Montserrat',sans-serif;}
+  .badge .word{fill:var(--white);font-family:'Playfair Display',serif;font-style:italic;}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+  @media(max-width:900px){
+    .hero-grid{grid-template-columns:1fr;padding:32px 24px;gap:0;}
+    .hero-photo{order:-1;margin-bottom:44px;}
+    .hero-photo .ph-mask{min-height:300px;}
+    .hero-copy .wrap-l{max-width:100%;}
+    .badge{left:24px;width:88px;height:88px;top:auto;bottom:-24px;transform:none;}
+    @keyframes spin{to{transform:rotate(360deg);}}
+  }
+
+  /* ===== pain row ===== */
+  .pain-row{border-top:1px solid var(--line);padding:44px 0;}
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;}
+  .pain-item{display:flex;gap:16px;align-items:flex-start;}
+  .pain-icon{flex-shrink:0;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mocha-deep);}
+  .pain-item h3{font-family:'Montserrat',sans-serif;font-size:14.5px;font-weight:500;color:var(--ink);max-width:220px;line-height:1.5;}
+  .pain-grid .pain-item:nth-child(1){transition-delay:0s;}
+  .pain-grid .pain-item:nth-child(2){transition-delay:.12s;}
+  .pain-grid .pain-item:nth-child(3){transition-delay:.24s;}
+  @media(max-width:860px){.pain-grid{grid-template-columns:1fr;gap:22px;}.pain-row{padding:32px 0;}}
+
+  .strip{display:flex;width:100%;height:6px;}
+  .strip div{height:100%;}
+
+  section.block{padding:96px 0;}
+  @media(max-width:860px){section.block{padding:60px 0;}}
+
+  /* ===== para quem é ===== */
+  .fit-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:44px;}
+  .fit-yes,.fit-no{background:var(--white);padding:38px 36px;}
+  .fit-no{background:var(--ink);color:var(--ivory);}
+  .fit-list{list-style:none;}
+  .fit-list li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;font-size:14.5px;border-bottom:1px solid var(--line);font-weight:300;}
+  .fit-list li:last-child{border-bottom:none;}
+  .fit-no .fit-list li{border-bottom:1px solid rgba(246,241,234,.14);}
+  .fit-list .icon{width:17px;height:17px;flex-shrink:0;margin-top:3px;color:var(--mocha-deep);}
+  .fit-no .fit-list .icon{color:var(--blush);}
+  .fit-yes h3,.fit-no h3{font-family:'Playfair Display',serif;font-size:19px;margin-bottom:20px;font-weight:500;}
+  .fit-no h3{color:var(--white);}
+  .fit-cta{margin-top:38px;}
+  @media(max-width:860px){.fit-grid{grid-template-columns:1fr;}.fit-yes,.fit-no{padding:30px 26px;}}
+
+  /* ===== como ajuda ===== */
+  .helps{background:var(--ivory-2);}
+  .helps-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;}
+  .helps-text p{color:var(--ink-soft);font-size:15px;margin-bottom:18px;font-weight:300;}
+  .helps-quote{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--ink);line-height:1.45;margin-bottom:22px;}
+  @media(max-width:860px){.helps-grid{grid-template-columns:1fr;gap:28px;}}
+
+  /* ===== por que digital ===== */
+  .digital-box{border:1px solid var(--line);padding:52px;text-align:left;margin-top:44px;}
+  .digital-box p{color:var(--ink-soft);font-size:15px;margin-bottom:16px;max-width:640px;font-weight:300;}
+  @media(max-width:860px){.digital-box{padding:32px 24px;}}
+
+  /* ===== sobre a bruna ===== */
+  .about-wrap{position:relative;overflow:hidden;padding-top:40px;}
+  .bg-word{position:absolute;top:-38px;left:-14px;font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(100px,16vw,220px);color:var(--ink);opacity:.05;letter-spacing:-.02em;z-index:0;user-select:none;pointer-events:none;line-height:1;}
+  .about-grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:56px;align-items:start;position:relative;z-index:1;}
+  .about-photo .ph{aspect-ratio:4/5;box-shadow:var(--shadow);border-radius:8px;overflow:hidden;object-fit:cover;}
+  .about-header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:26px;flex-wrap:wrap;}
+  .about-header h2{font-size:clamp(26px,3.4vw,42px);}
+  .about-credential{text-align:right;}
+  .about-credential .name{font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--ink);}
+  .about-credential .role{font-size:11.5px;letter-spacing:.1em;color:var(--gray);text-transform:uppercase;margin-top:4px;}
+  .formation-label{font-size:13px;color:var(--ink-soft);margin-bottom:16px;}
+  .cred-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+  .cred-card{border:1px solid var(--line);padding:20px 18px;transition:border-color .3s ease, transform .3s ease;}
+  .cred-card:hover{border-color:var(--mocha);transform:translateY(-3px);}
+  .cred-card .icon{color:var(--mocha-deep);margin-bottom:12px;}
+  .cred-card span{display:block;font-size:13.5px;color:var(--ink);line-height:1.4;}
+  .cred-cards .cred-card:nth-child(1){transition-delay:0s;}
+  .cred-cards .cred-card:nth-child(2){transition-delay:.1s;}
+  .cred-cards .cred-card:nth-child(3){transition-delay:.2s;}
+  .about p{color:var(--ink-soft);font-size:15px;margin-bottom:14px;max-width:560px;font-weight:300;}
+  .about p.callout{font-weight:500;color:var(--ink);font-size:16px;}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;}.cred-cards{grid-template-columns:1fr;}.about-header{flex-direction:column;align-items:flex-start;}.about-credential{text-align:left;}.bg-word{font-size:80px;opacity:.04;}}
+
+  /* ===== depoimentos ===== */
+  .testimonials{background:var(--ink);color:var(--ivory);}
+  .testimonials .eyebrow,.testimonials .num{color:rgba(246,241,234,.55);}
+  .testimonials .sec-head h2{color:var(--white);}
+  .t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(246,241,234,.14);margin-top:44px;}
+  .t-card{background:var(--ink);padding:30px 26px;}
+  .t-card svg{width:22px;height:18px;color:var(--blush);margin-bottom:16px;}
+  .t-card p{font-size:14.5px;color:rgba(246,241,234,.82);font-style:italic;font-weight:300;font-family:'Playfair Display',serif;line-height:1.6;}
+  .t-grid .t-card:nth-child(1){transition-delay:0s;}
+  .t-grid .t-card:nth-child(2){transition-delay:.12s;}
+  .t-grid .t-card:nth-child(3){transition-delay:.24s;}
+  .t-foot{margin-top:40px;}
+  @media(max-width:860px){.t-grid{grid-template-columns:1fr;}}
+
+  /* ===== FAQ ===== */
+  details{border-bottom:1px solid var(--line);padding:20px 0;}
+  details summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;font-family:'Montserrat',sans-serif;font-size:15px;font-weight:500;color:var(--ink);}
+  details summary::-webkit-details-marker{display:none;}
+  details summary .icon{flex-shrink:0;color:var(--mocha-deep);width:19px;height:19px;}
+  details summary .plus{margin-left:auto;width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--gray);transition:transform .3s ease;flex-shrink:0;}
+  details[open] summary .plus{transform:rotate(45deg);}
+  details p{color:var(--ink-soft);font-size:14.5px;margin-top:14px;padding-left:35px;max-width:640px;font-weight:300;}
+  .faq-cta{margin-top:36px;}
+
+  /* ===== CTA final ===== */
+  .final-cta{background:var(--mocha-deep);color:var(--white);padding:88px 0;}
+  .final-cta .inner{max-width:640px;}
+  .final-cta .eyebrow{color:rgba(255,255,255,.72);}
+  .final-cta h2{color:var(--white);font-size:clamp(26px,3.6vw,42px);margin-bottom:18px;}
+  .final-cta p{color:rgba(255,255,255,.85);font-size:15px;margin-bottom:30px;font-weight:300;}
+
+  /* ===== footer ===== */
+  footer{background:var(--ivory);padding:50px 0 28px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;padding-bottom:32px;border-bottom:1px solid var(--line);}
+  .footer-logo{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;margin-bottom:10px;}
+  .footer-tag{font-size:13px;color:var(--ink-soft);max-width:280px;font-weight:300;}
+  .footer-col h4{font-size:11px;text-transform:uppercase;letter-spacing:.16em;color:var(--gray);margin-bottom:14px;font-weight:500;}
+  .footer-col a{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-soft);margin-bottom:10px;font-weight:300;}
+  .footer-col a:hover{color:var(--ink);}
+  .footer-col a .icon{width:15px;height:15px;color:var(--mocha-deep);}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:20px;flex-wrap:wrap;gap:14px;}
+  .footer-bottom small{font-size:12px;color:var(--ink-soft);}
+  .ig-link{width:38px;height:38px;border-radius:50%;border:1px solid var(--mocha);background:var(--white);display:flex;align-items:center;justify-content:center;transition:border-color .2s,color .2s,transform .2s,background .2s;color:var(--mocha-deep);flex-shrink:0;}
+  .ig-link:hover{border-color:var(--mocha-deep);background:var(--mocha-deep);color:var(--white);transform:translateY(-2px);}
+  .ig-link .icon{width:17px;height:17px;}
+  @media(max-width:600px){.footer-grid{flex-direction:column;}.footer-bottom{flex-direction:column;align-items:flex-start;}}
+
+  .float-wa{position:fixed;bottom:22px;right:22px;width:54px;height:54px;border-radius:50%;background:var(--mocha-deep);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);z-index:60;transition:transform .25s ease;}
+  .float-wa:hover{transform:scale(1.08);}
+  .float-wa .icon{color:var(--white);width:24px;height:24px;}
+  @media(max-width:600px){.float-wa{width:48px;height:48px;bottom:16px;right:16px;}.float-wa .icon{width:21px;height:21px;}}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .badge{animation:none;}
+    .btn{animation:none;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <nav class="nav-links">
+      <a href="#paraquem">Para quem é</a>
+      <a href="#comoajuda">Como funciona</a>
+    </nav>
+    <div class="logo">
+      <img src="https://i.imgur.com/ESnIzFu.png" alt="Bruna Ribeira — Método MED360" class="header-logo-img">
+      <span class="sub">Método MED360</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#depoimentos">Depoimentos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-panel" id="mobilePanel">
+  <a href="#paraquem">Para quem é</a>
+  <a href="#comoajuda">Como funciona</a>
+  <a href="#depoimentos">Depoimentos</a>
+  <a href="#faq">Dúvidas</a>
+  <a href="https://wa.me/5511995616412" style="font-family:'Montserrat',sans-serif;font-style:normal;font-size:14px;color:var(--mocha-deep);letter-spacing:.06em;text-transform:uppercase;">Agendar conversa</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="hero-grid">
+  <div class="hero-copy reveal">
+    <div class="wrap-l">
+      <img src="https://i.imgur.com/WtbAM8W.png" alt="Logo — Bruna Ribeira / Método MED360" class="hero-logo">
+      <h1>Médico, sua clínica depende mais de <em>indicações e convênios</em> do que você gostaria?</h1>
+      <p class="lead">O Método MED360 foi criado para ajudar médicos a fortalecer sua autoridade, ampliar sua presença digital e criar novas oportunidades para atrair pacientes de forma ética e alinhada às regras do CFM.</p>
+      <a href="https://wa.me/5511995616412" class="btn">Agendar uma conversa</a>
+    </div>
+  </div>
+  <div class="hero-photo reveal" id="heroPhoto">
+    <div class="ph-mask">
+      <img class="ph" src="https://i.imgur.com/syLI6KC.png" alt="Bruna Ribeira — retrato vertical">
+    </div>
+    <svg class="badge" viewBox="0 0 120 120">
+      <defs><path id="bp" d="M 60,60 m -46,0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"/></defs>
+      <circle class="ring" cx="60" cy="60" r="58"/>
+      <circle class="core" cx="60" cy="60" r="32"/>
+      <text class="word" font-size="11" text-anchor="middle" x="60" y="64">MED360</text>
+      <text font-size="6.4" letter-spacing="1.6">
+        <textPath href="#bp">MÉTODO MED360 • MARKETING MÉDICO ÉTICO • </textPath>
+      </text>
+    </svg>
+  </div>
+</section>
+
+<div class="pain-row">
+  <div class="wrap pain-grid">
+    <div class="pain-item reveal">
+      <div class="pain-icon">
+        <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/><line x1="12" y1="12" x2="16" y2="7"/></svg>
+      </div>
+      <h3>Chega de depender só de indicações e convênios.</h3>
+    </div>
+    <div class="pain-item reveal">
+      <div class="pain-icon">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="10.5" rx="3"/><path d="M9 16l-2 3v-3"/><circle cx="9" cy="10.7" r="0.7" fill="currentColor" stroke="none"/><circle cx="12" cy="10.7" r="0.7" fill="currentColor" stroke="none"/><circle cx="15" cy="10.7" r="0.7" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <h3>Chega de não saber o que postar nas redes.</h3>
+    </div>
+    <div class="pain-item reveal">
+      <div class="pain-icon">
+        <svg class="icon" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0"/><line x1="12" y1="15" x2="8.2" y2="11.2"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <h3>Chega de contratar agência e não ver resultado.</h3>
+    </div>
+  </div>
+</div>
+
+<!-- ============ PARA QUEM É ============ -->
+<section class="block" id="paraquem">
+  <div class="wrap sec-head reveal">
+    <span class="num">01</span>
+    <span class="eyebrow">Público-alvo</span>
+    <h2>Para quem é o <em>Método MED360</em>?</h2>
+  </div>
+  <div class="wrap">
+    <div class="fit-grid reveal">
+      <div class="fit-yes">
+        <h3>Este método é para você</h3>
+        <ul class="fit-list">
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Médicos que desejam fortalecer sua presença digital</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Profissionais que querem atrair mais pacientes particulares</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Médicos que sentem que dependem demais das indicações</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Médicos que desejam se tornar mais reconhecidos em sua especialidade</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Profissionais que não sabem o que postar nas redes sociais</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Médicos que já contrataram agências e não tiveram os resultados esperados</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Médicos que desejam migrar gradualmente dos convênios para o atendimento particular</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg> Médicos que querem construir autoridade no digital de forma ética e profissional</li>
+        </ul>
+      </div>
+      <div class="fit-no">
+        <h3>Este método não é para</h3>
+        <ul class="fit-list">
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg> Quem procura fórmulas prontas ou promessas milagrosas</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg> Quem busca apenas publicações sem estratégia</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg> Quem acredita que marketing médico é fazer dancinhas sem propósito</li>
+          <li><svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg> Quem não está disposto a respeitar as regras do CFM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fit-cta reveal">
+      <a href="https://wa.me/5511995616412" class="btn">Quero entender como funciona</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO AJUDA ============ -->
+<section class="block helps" id="comoajuda">
+  <div class="wrap helps-grid">
+    <div class="reveal">
+      <span class="num">02</span>
+      <span class="eyebrow">O método</span>
+      <h2>Como o método pode <em>ajudar você</em>?</h2>
+    </div>
+    <div class="helps-text reveal">
+      <p class="helps-quote">"O objetivo é fortalecer sua autoridade, aumentar sua visibilidade e fazer com que pacientes que procuram sua especialidade encontrem você com mais facilidade."</p>
+      <p>Se hoje sua captação de pacientes acontece principalmente através de indicações e convênios, o Método MED360 foi criado para ajudar você a construir novas oportunidades através do digital.</p>
+      <p>Por meio de uma estratégia completa de marketing digital para médicos, trabalhamos sua comunicação, sua presença nas redes sociais e seu posicionamento profissional para que mais pessoas conheçam seu trabalho.</p>
+      <p>O Método MED360 reúne estratégia, conteúdo, posicionamento e acompanhamento — sempre de forma ética, alinhada às regras do CFM e respeitando a sua rotina.</p>
+      <a href="https://wa.me/5511995616412" class="btn">Quero conversar com a Bruna</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POR QUE DIGITAL ============ -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="num">03</span>
+      <span class="eyebrow">O comportamento do paciente mudou</span>
+      <h2>Por que estar presente no <em>digital</em> é tão importante hoje?</h2>
+    </div>
+    <div class="digital-box reveal">
+      <p>Os hábitos dos pacientes mudaram. Antes de agendar uma consulta, muitas pessoas pesquisam informações sobre profissionais, clínicas, tratamentos e especialidades na internet.</p>
+      <p>Uma pesquisa publicada nos Cadernos de Saúde Pública mostrou que a grande maioria dos pacientes busca informações sobre saúde online antes de tomar decisões relacionadas ao seu cuidado.</p>
+      <p>Construir uma presença digital profissional deixou de ser apenas uma opção — hoje, ela ajuda o paciente a conhecer sua trajetória e criar confiança antes mesmo do primeiro contato, sempre de forma ética e alinhada às regras do CFM.</p>
+      <a href="https://wa.me/5511995616412" class="btn">Quero fortalecer minha presença digital</a>
+    </div>
+  </div>
+</section>
+
+<div class="strip">
+  <div style="flex:1.3;background:var(--mocha-deep);"></div>
+  <div style="flex:1;background:var(--blush);"></div>
+  <div style="flex:.7;background:var(--ivory-2);"></div>
+  <div style="flex:1.6;background:var(--ink);"></div>
+  <div style="flex:.9;background:var(--mocha);"></div>
+</div>
+
+<!-- ============ SOBRE A BRUNA ============ -->
+<section class="block about-wrap about">
+  <div class="bg-word">MED360</div>
+  <div class="wrap about-grid">
+    <div class="about-photo reveal">
+      <img class="ph" src="https://i.imgur.com/zWOxBLP.png" alt="Bruna Ribeira — pose confiante">
+    </div>
+    <div class="reveal">
+      <div class="about-header">
+        <div>
+          <span class="num">04</span>
+          <h2>Sobre <em>a Bruna</em></h2>
+        </div>
+        <div class="about-credential">
+          <div class="name">BRUNA RIBEIRA</div>
+          <div class="role">Fundadora do Método MED360</div>
+        </div>
+      </div>
+
+      <p class="formation-label">Formação:</p>
+      <div class="cred-cards">
+        <div class="cred-card">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M12 5L3 9l9 4 9-4-9-4z"/><path d="M7 11.3v3.7c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-3.7"/><line x1="21" y1="9" x2="21" y2="15"/></svg>
+          <span>Formada pela Fatec</span>
+        </div>
+        <div class="cred-card">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><line x1="12" y1="8.5" x2="12" y2="15.5"/><line x1="8.5" y1="12" x2="15.5" y2="12"/></svg>
+          <span>Pós-graduada pela Metodista</span>
+        </div>
+        <div class="cred-card">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M4 17l5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg>
+          <span>+3 anos em marketing médico</span>
+        </div>
+      </div>
+
+      <p>Há mais de 3 anos atuo com marketing digital e encontrei nessa profissão uma verdadeira paixão. Estou em constante atualização para levar estratégias cada vez mais eficazes aos meus clientes.</p>
+      <p>Foi após atender minha primeira médica que me apaixonei pelo marketing médico. Desde então, decidi me especializar nesse mercado e hoje minha agência é dedicada exclusivamente ao atendimento de médicos.</p>
+      <p class="callout">Minha missão é ajudar profissionais da saúde a fortalecer sua autoridade e criar novas oportunidades, sempre de forma ética e alinhada às regras do CFM.</p>
+      <a href="https://wa.me/5511995616412" class="btn" style="margin-top:12px;">Quero falar com a Bruna</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============ -->
+<section class="block testimonials" id="depoimentos">
+  <div class="wrap sec-head reveal">
+    <span class="num">05</span>
+    <span class="eyebrow">Experiência de quem contratou</span>
+    <h2>O que <em>dizem</em> sobre meus serviços</h2>
+  </div>
+  <div class="wrap">
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <svg viewBox="0 0 24 18" fill="currentColor" stroke="none"><path d="M0 18V9.5C0 4.2 3.4.6 8.5 0v3.4C5.7 4 4.3 5.9 4.1 8.3H8.5V18H0zm12.5 0V9.5c0-5.3 3.4-8.9 8.5-9.5v3.4c-2.8.6-4.2 2.5-4.4 4.9h4.4V18h-8.5z"/></svg>
+        <p>Fiquei muito feliz com o resultado final do seu trabalho. Sua mentoria foi incrível, você foi muito atenciosa e gentil em cada atendimento.</p>
+      </div>
+      <div class="t-card reveal">
+        <svg viewBox="0 0 24 18" fill="currentColor" stroke="none"><path d="M0 18V9.5C0 4.2 3.4.6 8.5 0v3.4C5.7 4 4.3 5.9 4.1 8.3H8.5V18H0zm12.5 0V9.5c0-5.3 3.4-8.9 8.5-9.5v3.4c-2.8.6-4.2 2.5-4.4 4.9h4.4V18h-8.5z"/></svg>
+        <p>Adoramos seu profissionalismo.</p>
+      </div>
+      <div class="t-card reveal">
+        <svg viewBox="0 0 24 18" fill="currentColor" stroke="none"><path d="M0 18V9.5C0 4.2 3.4.6 8.5 0v3.4C5.7 4 4.3 5.9 4.1 8.3H8.5V18H0zm12.5 0V9.5c0-5.3 3.4-8.9 8.5-9.5v3.4c-2.8.6-4.2 2.5-4.4 4.9h4.4V18h-8.5z"/></svg>
+        <p>Trabalho excelente, superou nossas expectativas. Stories interativos, conteúdos alinhados e legendas muito criativas. Confio e indico de olhos fechados.</p>
+      </div>
+    </div>
+    <div class="t-foot reveal">
+      <a href="https://wa.me/5511995616412" class="btn btn-on-dark">Agendar uma conversa</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="block" id="faq">
+  <div class="wrap sec-head reveal">
+    <span class="num">06</span>
+    <span class="eyebrow">Tire suas dúvidas</span>
+    <h2>Perguntas <em>frequentes</em></h2>
+  </div>
+  <div class="wrap reveal">
+    <details>
+      <summary><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.2 2.4c-.7.3-1.2.8-1.2 1.6v.3"/><circle cx="12" cy="16.5" r=".4" fill="currentColor" stroke="none"/></svg>Meu público realmente está na internet?<span class="plus">+</span></summary>
+      <p>Sim. Hoje, muitos pacientes pesquisam sobre médicos, clínicas e tratamentos antes de escolher um profissional.</p>
+    </details>
+    <details>
+      <summary><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.5l3 2"/></svg>Minha rotina é corrida. Vou precisar dedicar muito tempo?<span class="plus">+</span></summary>
+      <p>Não. O processo é estruturado para respeitar sua rotina e facilitar sua participação ao longo do projeto.</p>
+    </details>
+    <details>
+      <summary><svg class="icon" viewBox="0 0 24 24"><path d="M4 12c2-4 5-6 8-6s6 2 8 6c-2 4-5 6-8 6s-6-2-8-6z"/><circle cx="12" cy="12" r="2.3"/></svg>Tenho receio de aparecer nas redes sociais.<span class="plus">+</span></summary>
+      <p>Você não precisa se tornar um influenciador. O objetivo é encontrar uma forma de comunicação confortável para você.</p>
+    </details>
+    <details>
+      <summary><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="6" width="12" height="12" rx="2"/><path d="M16 10.5l4-2.5v8l-4-2.5"/></svg>Já produzi conteúdos e não gerou resultado. É diferente?<span class="plus">+</span></summary>
+      <p>O foco não está apenas na produção de conteúdo, mas na construção de uma comunicação estratégica que conecte seu trabalho aos pacientes certos.</p>
+    </details>
+    <details>
+      <summary><svg class="icon" viewBox="0 0 24 24"><rect x="4" y="6" width="12" height="12" rx="2"/><path d="M16 10.5l4-2.5v8l-4-2.5"/></svg>Vou precisar gravar vídeos toda semana?<span class="plus">+</span></summary>
+      <p>Os vídeos fortalecem a conexão com os pacientes, mas o processo respeita seu perfil, tornando a gravação cada vez mais natural.</p>
+    </details>
+  </div>
+  <div class="wrap faq-cta reveal">
+    <a href="https://wa.me/5511995616412" class="btn">Quero tirar minhas dúvidas</a>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="final-cta reveal">
+  <div class="wrap inner">
+    <span class="eyebrow">Pronto para começar?</span>
+    <h2>Existem pacientes procurando um <em style="color:var(--white);">profissional como você</em> neste momento.</h2>
+    <p>Você dedicou anos da sua vida para construir sua experiência e sua reputação. Agora é hora de fazer com que mais pessoas conheçam o valor do seu trabalho.</p>
+    <a href="https://wa.me/5511995616412" class="btn btn-on-dark">Agendar uma conversa</a>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">Bruna Ribeira</div>
+        <p class="footer-tag">Marketing digital ético e estratégico, exclusivo para médicos.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <a href="#paraquem">Para quem é</a>
+        <a href="#comoajuda">Como funciona</a>
+        <a href="#depoimentos">Depoimentos</a>
+        <a href="#faq">Dúvidas</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/5511995616412"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z"/></svg>(11) 99561-6412</a>
+        <a href="mailto:contato@brunaribeira.com.br"><svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></svg>contato@brunaribeira.com.br</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <small>© 2026 Método MED360. Atendimento para médicos em todo o Brasil e no exterior.</small>
+      <a href="https://instagram.com/brunaribeiras" class="ig-link" aria-label="Instagram">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="16.3" cy="7.7" r=".6" fill="currentColor" stroke="none"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/5511995616412" class="float-wa" aria-label="WhatsApp">
+  <svg class="icon" viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.7-1.2A9 9 0 1 0 12 3z"/><path d="M8.5 9.5c.3 2.5 2.5 4.7 5 5"/></svg>
+</a>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // mobile menu toggle
+  const burger = document.getElementById('burger');
+  const panel = document.getElementById('mobilePanel');
+  burger.addEventListener('click', ()=>{
+    burger.classList.toggle('open');
+    panel.classList.toggle('open');
+  });
+  panel.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{
+    burger.classList.remove('open');
+    panel.classList.remove('open');
+  }));
+
+  // subtle parallax on hero photo
+  const heroPhoto = document.getElementById('heroPhoto');
+  const heroPh = heroPhoto ? heroPhoto.querySelector('.ph') : null;
+  if(heroPh && window.matchMedia('(prefers-reduced-motion: no-preference)').matches){
+    window.addEventListener('scroll', ()=>{
+      const y = Math.min(window.scrollY * 0.06, 40);
+      heroPh.style.transform = `translateY(${y}px)`;
+    }, {passive:true});
+  }
+</script>
+
+</body>
+</html>
